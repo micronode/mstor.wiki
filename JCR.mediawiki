@@ -1,0 +1,80 @@
+Mstor now support persistent storage in a Java Content Repository (JCR). 
+
+==Intra-JVM repository==
+
+Using the [http://jackrabbit.apache.org/ Apache Jackrabbit] reference implementation, you can easily initialise a repository as follows:
+
+* Create a jndi.properties file in your classpath containing the following:
+
+<pre>
+java.naming.factory.initial=org.apache.jackrabbit.core.jndi.provider.DummyInitialContextFactory
+java.naming.provider.url=localhost
+</pre>
+
+* Register the repository:
+
+<pre>
+Context context = new InitialContext();
+RegistryHelper.registerRepository(context, "my/repository", "repository.xml", "/some/path/to/repo", false);
+</pre>
+
+* Connect using mstor:
+
+<pre>
+Properties properties = new Properties();
+properties.setProperty("mail.store.protocol", "mstor");
+properties.setProperty("mstor.repository.name", "my/repository");
+
+// this is the root node in your repository to use as the default folder..
+properties.setProperty("mstor.repository.path", "mail");
+
+// create the default folder node if it doesn't exist..
+properties.setProperty("mstor.repository.create", "true");
+
+Session session = Session.getInstance(defaultProps, new Authenticator() {
+    @Override
+    protected PasswordAuthentication getPasswordAuthentication() {
+        return new PasswordAuthentication("username", "password");
+    }
+});
+
+Store store = session.getStore();
+store.connect();
+
+// further store operations..
+</pre>
+
+* Explicitly shutdown the repository when finished:
+
+<pre>
+RegistryHelper.unregisterRepository(context, "my/repository");
+</pre>
+
+==Inter-JVM repository (RMI)==
+
+Using [http://jackrabbit.apache.org/ Apache Jackrabbit] you can also access repositories running in separate JVMs ([http://jackrabbit.apache.org/repository-server-howto.html Model 3]). Connect to such a repository as follows:
+
+<pre>
+Properties properties = new Properties();
+properties.setProperty("mail.store.protocol", "mstor");
+properties.setProperty("mstor.repository.provider.url", "rmi://myrepo.example.com:1099");
+properties.setProperty("mstor.repository.name", "my/repository");
+
+// this is the root node in your repository to use as the default folder..
+properties.setProperty("mstor.repository.path", "mail");
+
+// create the default folder node if it doesn't exist..
+properties.setProperty("mstor.repository.create", "true");
+
+Session session = Session.getInstance(defaultProps, new Authenticator() {
+    @Override
+    protected PasswordAuthentication getPasswordAuthentication() {
+        return new PasswordAuthentication("username", "password");
+    }
+});
+
+Store store = session.getStore();
+store.connect();
+
+// further store operations..
+</pre>
