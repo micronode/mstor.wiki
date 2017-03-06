@@ -1,0 +1,72 @@
+==Introduction==
+
+Mstor is a JavaMail provider for persistent email storage. Currently mstor provides support for the following persistent storage:
+* mbox - through the use of the Java New I/O API, mstor aims to provide a scalable email storage solution that can support large mailboxes.
+* Java Content Repository (JCR)
+For more information check out the [http://mstor.sourceforge.net/apidocs/index.html API Documentation].
+
+===Minimum requirements===
+
+Mstor requires a minimum of Java 5 due to the use of features introduced in this version of Java. It may be possible to run with earlier versions, however this is not supported.
+
+===Project Information===
+
+* [http://build.mnode.org/projects/mstor/ Project Home]
+* [https://github.com/benfortuna/mstor Browse Source Repository]
+* [http://m2.modularity.net.au/projects/mstor/apidocs/index.html API Documentation]
+* [http://sourceforge.net/forum/?group_id=114229 Support Forums]
+* [http://build.mnode.org/projects/mstor/license.html License]
+
+===Download===
+
+* [https://sourceforge.net/project/platformdownload.php?group_id=114229 Releases]
+* [http://m2.modularity.net.au/snapshots/net/fortuna/mstor/mstor/ Snapshot Builds]
+
+==Getting Started==
+
+* If you are new to mstor, follow this brief [[Tutorial|tutorial]] to help you get started.
+* The following [[Examples|examples]] demonstrate the functionality and uses of mstor.
+
+===Concepts and Types===
+
+* [[Mbox]]
+* [[Metadata]]
+* [[JCR|Java Content Repository]]
+* [[SearchTerms|Search Terms]]
+* [[Tags]]
+* [[CapabilityHints]]
+
+===Maven 2===
+
+mstor now incorporates a [http://maven.apache.org Maven] 2 build process. More information on how to include mstor as a Maven dependency is available [[Maven2|here]].
+
+===Groovy===
+
+See [[Groovy|here]] for Groovy-specific features of mstor.
+
+==Resources==
+
+* For information regarding new functionality and changes in mstor releases check the [http://m2.modularity.net.au/projects/mstor/changelog.html Change Log] report.
+
+* Information regarding code coverage and other project reports is available in the [http://m2.modularity.net.au/projects/mstor Project Documentation].
+
+* Outstanding [https://sourceforge.net/tracker2/?group_id=114229&atid=667638 Bugs] and [https://sourceforge.net/tracker2/?group_id=114229&atid=667640 Patches]
+
+==Related Sites and Articles==
+
+* [[Projects]] using mstor
+* [http://java.sun.com/products/javamail/ The JavaMail API]
+* [http://java.sun.com/products/javamail/Third_Party.html Other JavaMail Third Party Products]
+* [http://en.wikipedia.org/ Wikipedia] on [http://en.wikipedia.org/wiki/Mbox mbox]
+
+==Frequently Asked Questions==
+
+* Answers to some common questions about mstor are available [[FAQ|here]]
+
+==Sitemap==
+
+A hierarchical view of this Wiki is available [[Sitemap|here]].
+
+==Acknowledgments==
+
+* Thanks to [http://www.atlassian.com/software/clover/ Atlassian Clover] for their support.
