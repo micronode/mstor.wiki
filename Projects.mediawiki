@@ -1,0 +1,11 @@
+The projects listed on this page use the mstor JavaMail provider to support mbox-format mail stores.
+
+{|style="border: 1px solid silver; border-spacing: 8px;"
+!Name!!Description!!License
+|-
+|[http://synchingthunder.sourceforge.net/ Synching Thunder]||A mailbox synchronisation tool||[http://opensource.org/licenses/bsd-license.php BSD]
+|-
+|[http://mg4j.dsi.unimi.it/ Managing Gigabytes for Java]||A text indexing system||[http://www.gnu.org/copyleft/lesser.html LGPL]
+|-
+|[http://eclipsemail.org/wiki/index.php/Welcome_to_Eclipsemail Eclipsemail]||An e-mail client for [http://eclipse.org Eclipse]||[http://www.eclipse.org/org/documents/epl-v10.php EPL]
+|}
