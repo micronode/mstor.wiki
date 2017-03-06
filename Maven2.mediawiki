@@ -1,0 +1,22 @@
+==Releases==
+
+Releases of mstor are now hosted in the maven central repository. To add a dependency you will need to add to your configuration as follows:
+
+<pre>
+<project>
+  ...
+  <dependencies>
+    <dependency>
+      <groupId>org.mnode.mstor</groupId>
+      <artifactId>mstor</artifactId>
+      <version>0.9.13</version>
+    </dependency>
+    ...
+  </dependencies>
+  ...
+</project>
+</pre>
+
+==Snapshots==
+
+Snapshot releases are also available from the [https://oss.sonatype.org/content/repositories/snapshots/org/mnode/mstor/ Sonatype Snapshot Repository]
