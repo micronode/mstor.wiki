@@ -1,0 +1,35 @@
+The concept of metadata was introduced to support JavaMail features not available in the [[Mbox]] format. Metadata also serves as fast access message index .
+
+==XML Binding==
+
+Initially metadata in mstor was implemented via a simple custom XML binding framework. XML metadata can be enabled in three (3) ways:
+
+* Session properties
+
+<pre>
+Properties properties = new Properties();
+properties.setProperty("mstor.mbox.metadataStrategy", "xml");
+
+Session session = Session.getDefaultInstance(properties);
+
+Store store = session.getStore(new URLName("mstor:/some/path/to/store"));
+store.connect();
+
+// further store operations..
+</pre>
+
+* mstor.properties - add the following line to this file in your classpath:
+
+<pre>
+mstor.mbox.metadataStrategy=xml
+</pre>
+
+* System properties
+
+<pre>
+java -Dmstor.mbox.metadataStrategy=xml <your_program>
+</pre>
+
+==YAML==
+
+Support for Yaml metadata
