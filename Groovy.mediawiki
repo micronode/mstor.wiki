@@ -1,0 +1,16 @@
+==SearchTermBuilder==
+
+The Groovy SearchTermBuilder provides a less tedious way to construct <em>javax.mail.search.SearchTerm</em> objects. For example:
+
+<pre>
+def searchTerm = new SearchTermBuilder().and() {
+    from('test@example.com')
+    subjectContains('Test')
+}
+</pre>
+
+==MessageBuilder==
+
+The MessageBuilder allows you to construct complex multi-part messages in Groovy.
+
+<strong>TODO</strong>
